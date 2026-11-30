@@ -250,6 +250,7 @@
             this.rdoMilliseconds.TabStop = true;
             this.rdoMilliseconds.Text = "Milliseconds";
             this.rdoMilliseconds.UseVisualStyleBackColor = true;
+            this.rdoMilliseconds.CheckedChanged += new System.EventHandler(this.rdoMilliseconds_CheckedChanged);
             // 
             // rdoSeconds
             // 

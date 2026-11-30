@@ -96,6 +96,7 @@ public partial class RunPredictionSettings : UserControl
         rdoSeconds.Checked = Accuracy == TimeAccuracy.Seconds;
         rdoTenths.Checked = Accuracy == TimeAccuracy.Tenths;
         rdoHundredths.Checked = Accuracy == TimeAccuracy.Hundredths;
+        rdoMilliseconds.Checked = Accuracy == TimeAccuracy.Milliseconds;
         if (Mode == LayoutMode.Horizontal)
         {
             chkTwoRows.Enabled = false;
@@ -129,6 +130,11 @@ public partial class RunPredictionSettings : UserControl
     }
 
     private void rdoSeconds_CheckedChanged(object sender, EventArgs e)
+    {
+        UpdateAccuracy();
+    }
+
+    private void rdoMilliseconds_CheckedChanged(object sender, EventArgs e)
     {
         UpdateAccuracy();
     }
