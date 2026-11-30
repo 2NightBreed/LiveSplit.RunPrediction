@@ -4,6 +4,7 @@ using LiveSplit.Model.Input;
 using LiveSplit.Options;
 using LiveSplit.TimeFormatters;
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -40,6 +41,18 @@ public partial class RunPredictionSettings : UserControl
     public LayoutMode Mode { get; set; }
     public KeyOrButton ShowSumOfBestKey { get; set; }
 
+    public bool DisplayRunPrediction { get; set; }
+    public bool HeaderSplits { get; set; }
+    public bool UseHelperForDisplayText { get; set; }
+    public bool UseAbbreviations { get; set; }
+    public int PredictionTimeBuffer { get; set; } = 0;
+    public IList<SegmentPredictionSettings> SegmentPredictionsList { get; set; }
+    public Size StartingSize { get; set; }
+    public Size StartingTableLayoutSize { get; set; }
+    public int StartingSegmentPredictionSettingHeight { get; set; }
+    private readonly float startingSegmentPredictionsRowHeight;
+    private readonly RowStyle[] startingSegmentPredictionsRowStyles;
+
     public RunPredictionSettings(LiveSplitState state, bool allowGamepads)
     {
         InitializeComponent();
@@ -48,6 +61,14 @@ public partial class RunPredictionSettings : UserControl
 
         Hook = new CompositeHook(allowGamepads);
         ShowSumOfBestKey = new KeyOrButton(Keys.Home);
+        
+        StartingSize = Size;
+        StartingTableLayoutSize = tableSegmentPredictions.Size;
+        startingSegmentPredictionsRowHeight = tableLayoutPanel1.RowStyles[tableLayoutPanel1.GetRow(groupBoxSegmentPredictions)].Height;
+        startingSegmentPredictionsRowStyles = tableSegmentPredictions.RowStyles
+            .Cast<RowStyle>()
+            .Select(rowStyle => new RowStyle(rowStyle.SizeType, rowStyle.Height))
+            .ToArray();
 
         TextColor = Color.FromArgb(255, 255, 255);
         OverrideTextColor = false;
@@ -63,6 +84,11 @@ public partial class RunPredictionSettings : UserControl
         BackgroundGradient = GradientType.Plain;
         Comparison = "Current Comparison";
         Display2Rows = false;
+        DisplayRunPrediction = false;
+        HeaderSplits = false;
+        UseHelperForDisplayText = false;
+        UseAbbreviations = false;
+        PredictionTimeBuffer = 0;
 
         chkOverrideTextColor.DataBindings.Add("Checked", this, "OverrideTextColor", false, DataSourceUpdateMode.OnPropertyChanged);
         btnTextColor.DataBindings.Add("BackColor", this, "TextColor", false, DataSourceUpdateMode.OnPropertyChanged);
@@ -79,6 +105,11 @@ public partial class RunPredictionSettings : UserControl
         btnColor2.DataBindings.Add("BackColor", this, "BackgroundColor2", false, DataSourceUpdateMode.OnPropertyChanged);
         cmbComparison.SelectedIndexChanged += cmbComparison_SelectedIndexChanged;
         cmbComparison.DataBindings.Add("SelectedItem", this, "Comparison", false, DataSourceUpdateMode.OnPropertyChanged);
+        chkUseHeaderSplits.DataBindings.Add("Checked", this, "HeaderSplits", false, DataSourceUpdateMode.OnPropertyChanged);
+        chkUseHelperForDisplayText.DataBindings.Add("Checked", this, "UseHelperForDisplayText", false, DataSourceUpdateMode.OnPropertyChanged);
+        chkUseAbbreviations.DataBindings.Add("Checked", this, "UseAbbreviations", false, DataSourceUpdateMode.OnPropertyChanged);
+        chkDisplayRunPrediction.DataBindings.Add("Checked", this, "DisplayRunPrediction", false, DataSourceUpdateMode.OnPropertyChanged);
+        nmcPredictionTimeBuffer.DataBindings.Add("Value", this, "PredictionTimeBuffer", false, DataSourceUpdateMode.OnPropertyChanged);
 
         rdoSeconds.CheckedChanged += rdoSeconds_CheckedChanged;
         rdoHundredths.CheckedChanged += rdoHundredths_CheckedChanged;
@@ -89,6 +120,9 @@ public partial class RunPredictionSettings : UserControl
         chkOverrideSumOfBestTimeColor.CheckedChanged += chkOverrideSumOfBestTimeColor_CheckedChanged;
 
         RegisterHotKeys();
+        
+        SegmentPredictionsList = [];
+        UpdateSegmentPredictionCheckboxes();
     }
 
     private void chkOverrideTimeColor_CheckedChanged(object sender, EventArgs e)
@@ -146,6 +180,8 @@ public partial class RunPredictionSettings : UserControl
             chkTwoRows.DataBindings.Clear();
             chkTwoRows.DataBindings.Add("Checked", this, "Display2Rows", false, DataSourceUpdateMode.OnPropertyChanged);
         }
+
+        ResetSegmentPredictions();
     }
 
     private void cmbGradientType_SelectedIndexChanged(object sender, EventArgs e)
@@ -207,8 +243,63 @@ public partial class RunPredictionSettings : UserControl
             ? new KeyOrButton(Keys.Home)
             : string.IsNullOrEmpty(showSumOfBestElement.InnerText) ? null : new KeyOrButton(showSumOfBestElement.InnerText);
         txtShowSoBHotkey.Text = FormatKey(ShowSumOfBestKey);
+        DisplayRunPrediction = SettingsHelper.ParseBool(element["DisplayRunPrediction"], false);
+        PredictionTimeBuffer = SettingsHelper.ParseInt(element["PredictionTimeBuffer"], 0);
+        HeaderSplits = SettingsHelper.ParseBool(element["HeaderSplits"], false);
+        UseHelperForDisplayText = SettingsHelper.ParseBool(element["UseHelperForDisplayText"], false);
+        UseAbbreviations = SettingsHelper.ParseBool(element["UseAbbreviations"], false);
 
         RegisterHotKeys();
+
+        SegmentPredictionsList.Clear();
+        var segmentPredictionsElement = element["SegmentPredictions"];
+        if (segmentPredictionsElement != null)
+        {
+            foreach (XmlNode segmentPredictionNode in segmentPredictionsElement.ChildNodes)
+            {
+                if (segmentPredictionNode is XmlElement segmentPredictionElement
+                    && segmentPredictionElement.Name is "SegmentPrediction")
+                {
+                    var segmentPredictionData = SegmentPredictionData.FromXml(segmentPredictionElement);
+                    if (segmentPredictionElement["SplitIndex"] == null)
+                    {
+                        segmentPredictionData.SplitIndex = SegmentPredictionSettings.FindSplitIndex(
+                            CurrentState,
+                            segmentPredictionElement["SegmentName"]?.InnerText ?? "");
+                    }
+
+                    SegmentPredictionsList.Add(new SegmentPredictionSettings(
+                        CurrentState,
+                        segmentPredictionData.SplitIndex,
+                        segmentPredictionData.DisplayText,
+                        SegmentPredictionsList,
+                        this)
+                    {
+                        Data = segmentPredictionData
+                    });
+                }
+            }
+        }
+
+        if (CurrentState?.Run != null)
+        {
+            for (var index = SegmentPredictionsList.Count - 1; index >= 0; index--)
+            {
+                var segmentPrediction = SegmentPredictionsList[index];
+                if (segmentPrediction.SplitIndex >= CurrentState.Run.Count)
+                {
+                    SegmentPredictionsList.RemoveAt(index);
+                }
+            }
+        }
+
+        ResetSegmentPredictions();
+        foreach (var segmentPrediction in SegmentPredictionsList)
+        {
+            segmentPrediction.UpdateEnabledButtons();
+        }
+        
+        UpdateAddSegmentPredictionButton();
     }
 
     public XmlNode GetSettings(XmlDocument document)
@@ -225,7 +316,7 @@ public partial class RunPredictionSettings : UserControl
 
     private int CreateSettingsNode(XmlDocument document, XmlElement parent)
     {
-        return SettingsHelper.CreateSetting(document, parent, "Version", "1.4") ^
+        var hash =  SettingsHelper.CreateSetting(document, parent, "Version", "1.4") ^
         SettingsHelper.CreateSetting(document, parent, "TextColor", TextColor) ^
         SettingsHelper.CreateSetting(document, parent, "OverrideTextColor", OverrideTextColor) ^
         SettingsHelper.CreateSetting(document, parent, "SumOfBestTextColor", SumOfBestTextColor) ^
@@ -240,7 +331,31 @@ public partial class RunPredictionSettings : UserControl
         SettingsHelper.CreateSetting(document, parent, "BackgroundGradient", BackgroundGradient) ^
         SettingsHelper.CreateSetting(document, parent, "Comparison", Comparison) ^
         SettingsHelper.CreateSetting(document, parent, "Display2Rows", Display2Rows) ^
-        SettingsHelper.CreateSetting(document, parent, "ShowSumOfBestKey", ShowSumOfBestKey);
+        SettingsHelper.CreateSetting(document, parent, "ShowSumOfBestKey", ShowSumOfBestKey) ^
+        SettingsHelper.CreateSetting(document, parent, "DisplayRunPrediction", DisplayRunPrediction) ^
+        SettingsHelper.CreateSetting(document, parent, "PredictionTimeBuffer", PredictionTimeBuffer) ^
+        SettingsHelper.CreateSetting(document, parent, "HeaderSplits", HeaderSplits) ^
+        SettingsHelper.CreateSetting(document, parent, "UseHelperForDisplayText", UseHelperForDisplayText) ^
+        SettingsHelper.CreateSetting(document, parent, "UseAbbreviations", UseAbbreviations);
+
+        var segmentPredictionsElement = document?.CreateElement("SegmentPredictions");
+        if (segmentPredictionsElement != null)
+        {
+            parent.AppendChild(segmentPredictionsElement);
+        }
+
+        foreach (var segmentPrediction in SegmentPredictionsList)
+        {
+            var segmentPredictionElement = document?.CreateElement("SegmentPrediction");
+            if (segmentPredictionElement != null)
+            {
+                segmentPredictionsElement.AppendChild(segmentPredictionElement);
+            }
+
+            hash = hash * 31 + segmentPrediction.Data.CreateElement(document, segmentPredictionElement);
+        }
+
+        return hash;
     }
 
     private void ColorButtonClick(object sender, EventArgs e)
@@ -251,6 +366,135 @@ public partial class RunPredictionSettings : UserControl
     private void txtShowSoBHotkey_Enter(object sender, EventArgs e)
     {
         SetHotkeyHandlers((TextBox)sender, x => ShowSumOfBestKey = x);
+    }
+    private void ResetSegmentPredictions()
+    {
+        ClearLayout();
+        if (StartingSegmentPredictionSettingHeight == 0 && SegmentPredictionsList.Count > 0)
+        {
+            var firstPrediction = SegmentPredictionsList[0];
+            StartingSegmentPredictionSettingHeight = firstPrediction.Height + firstPrediction.Margin.Vertical;
+        }
+
+        foreach (SegmentPredictionSettings runPrediction in SegmentPredictionsList)
+        {
+            UpdateLayoutForSegmentPrediction();
+            AddSegmentPredictionToLayout(runPrediction);
+            runPrediction.UpdateSegmentPredictionItems();
+        }
+
+        UpdateAddSegmentPredictionButton();
+        UpdateSegmentPredictionCheckboxes();
+    }
+    private void AddSegmentPredictionToLayout(SegmentPredictionSettings segmentPrediction)
+    {
+        segmentPrediction.Dock = DockStyle.Fill;
+        tableSegmentPredictions.Controls.Add(segmentPrediction, 0, tableSegmentPredictions.RowCount - 1);
+        tableSegmentPredictions.SetColumnSpan(segmentPrediction, 4);
+        segmentPrediction.SegmentPredictionRemoved -= segmentPrediction_PredictionRemoved;
+        segmentPrediction.SegmentPredictionRemoved += segmentPrediction_PredictionRemoved;
+        segmentPrediction.SegmentSelectionChanged -= segmentPrediction_SelectionChanged;
+        segmentPrediction.SegmentSelectionChanged += segmentPrediction_SelectionChanged;
+    }
+
+    private void segmentPrediction_SelectionChanged(object sender, EventArgs e)
+    {
+        UpdateAddSegmentPredictionButton();
+        UpdateSegmentPredictionCheckboxes();
+    }
+
+    private void UpdateAddSegmentPredictionButton()
+    {
+        btnAddSegmentPrediction.Enabled =
+            (SegmentPredictionsList.Count == 0 || SegmentPredictionsList[0].HasSelectedSegment) &&
+            SegmentPredictionsList.Skip(1).All(prediction => prediction.HasSelectedSegment) &&
+            !SegmentPredictionsList.Any(prediction =>
+                CurrentState.Run.Count > 0 && prediction.SplitIndex == CurrentState.Run.Count - 1);
+    }
+
+    private void UpdateSegmentPredictionCheckboxes()
+    {
+        var hasSegmentPredictions = SegmentPredictionsList.Any(prediction => prediction.HasSelectedSegment);
+        chkDisplayRunPrediction.Enabled = lblTimeBuffer.Enabled = nmcPredictionTimeBuffer.Enabled = chkUseHeaderSplits.Enabled = chkUseHelperForDisplayText.Enabled = chkUseAbbreviations.Enabled = hasSegmentPredictions;
+    }
+
+    private void segmentPrediction_PredictionRemoved(object sender, EventArgs e)
+    {
+        var segmentPrediction = (SegmentPredictionSettings)sender;
+        int index = SegmentPredictionsList.IndexOf(segmentPrediction);
+        SegmentPredictionsList.Remove(segmentPrediction);
+        ResetSegmentPredictions();
+        if (SegmentPredictionsList.Count > 0)
+        {
+            SegmentPredictionsList[^1].SelectControl();
+        }
+        else
+        {
+            chkDisplayRunPrediction.Select();
+        }
+    }
+
+    private void ClearLayout()
+    {
+        tableSegmentPredictions.RowCount = GetFirstSegmentPredictionRow();
+        tableSegmentPredictions.RowStyles.Clear();
+        foreach (var rowStyle in startingSegmentPredictionsRowStyles)
+        {
+            tableSegmentPredictions.RowStyles.Add(new RowStyle(rowStyle.SizeType, rowStyle.Height));
+        }
+
+        tableSegmentPredictions.Size = StartingTableLayoutSize;
+        foreach (SegmentPredictionSettings control in tableSegmentPredictions.Controls.OfType<SegmentPredictionSettings>().ToList())
+        {
+            tableSegmentPredictions.Controls.Remove(control);
+        }
+
+        tableLayoutPanel1.RowStyles[tableLayoutPanel1.GetRow(groupBoxSegmentPredictions)].Height = startingSegmentPredictionsRowHeight;
+        Size = StartingSize;
+    }
+
+    private int GetFirstSegmentPredictionRow()
+    {
+        return tableSegmentPredictions.Controls
+            .Cast<Control>()
+            .Where(control => control is not SegmentPredictionSettings)
+            .Select(control => tableSegmentPredictions.GetRow(control) + tableSegmentPredictions.GetRowSpan(control))
+            .DefaultIfEmpty(0)
+            .Max();
+    }
+
+    private void UpdateLayoutForSegmentPrediction()
+    {
+        tableSegmentPredictions.RowCount++;
+        tableSegmentPredictions.RowStyles.Add(new RowStyle(SizeType.Absolute, StartingSegmentPredictionSettingHeight));
+        tableSegmentPredictions.Size = new Size(tableSegmentPredictions.Size.Width, tableSegmentPredictions.Size.Height + StartingSegmentPredictionSettingHeight);
+        var segmentPredictionsRow = tableLayoutPanel1.GetRow(groupBoxSegmentPredictions);
+        tableLayoutPanel1.RowStyles[segmentPredictionsRow].Height += StartingSegmentPredictionSettingHeight;
+        Size = new Size(Size.Width, Size.Height + StartingSegmentPredictionSettingHeight);
+        tableLayoutPanel1.PerformLayout();
+    }
+
+    private void btnAddSegmentPrediction_Click(object sender, EventArgs e)
+    {
+        var segmentPredictionControl = new SegmentPredictionSettings(CurrentState, -1, "", SegmentPredictionsList, this);
+        if (StartingSegmentPredictionSettingHeight == 0)
+        {
+            StartingSegmentPredictionSettingHeight = segmentPredictionControl.Height + segmentPredictionControl.Margin.Vertical;
+        }
+
+        UpdateLayoutForSegmentPrediction();
+        SegmentPredictionsList.Add(segmentPredictionControl);
+        UpdateSegmentPredictionCheckboxes();
+        AddSegmentPredictionToLayout(segmentPredictionControl);
+
+        foreach (SegmentPredictionSettings segmentPrediction in SegmentPredictionsList)
+        {
+            segmentPrediction.UpdateEnabledButtons();
+        }
+
+        UpdateAddSegmentPredictionButton();
+        tableSegmentPredictions.PerformLayout();
+        tableLayoutPanel1.PerformLayout();
     }
 
     private void SetHotkeyHandlers(TextBox txtBox, Action<KeyOrButton> keySetCallback)

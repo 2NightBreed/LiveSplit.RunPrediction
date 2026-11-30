@@ -62,6 +62,15 @@
             this.lblShowSoBHotkey = new System.Windows.Forms.Label();
             this.cmbGradientType = new System.Windows.Forms.ComboBox();
             this.txtShowSoBHotkey = new System.Windows.Forms.TextBox();
+            this.groupBoxSegmentPredictions = new System.Windows.Forms.GroupBox();
+            this.tableSegmentPredictions = new System.Windows.Forms.TableLayoutPanel();
+            this.chkDisplayRunPrediction = new System.Windows.Forms.CheckBox();
+            this.nmcPredictionTimeBuffer = new System.Windows.Forms.NumericUpDown();
+            this.lblTimeBuffer = new System.Windows.Forms.Label();
+            this.chkUseHelperForDisplayText = new System.Windows.Forms.CheckBox();
+            this.btnAddSegmentPrediction = new System.Windows.Forms.Button();
+            this.chkUseHeaderSplits = new System.Windows.Forms.CheckBox();
+            this.chkUseAbbreviations = new System.Windows.Forms.CheckBox();
             this.tableLayoutPanel1.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
@@ -71,6 +80,9 @@
             this.tableLayoutPanel5.SuspendLayout();
             this.groupBox3.SuspendLayout();
             this.tableLayoutPanel4.SuspendLayout();
+            this.groupBoxSegmentPredictions.SuspendLayout();
+            this.tableSegmentPredictions.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nmcPredictionTimeBuffer)).BeginInit();
             this.SuspendLayout();
             // 
             // tableLayoutPanel1
@@ -92,16 +104,18 @@
             this.tableLayoutPanel1.Controls.Add(this.lblShowSoBHotkey, 1, 2);
             this.tableLayoutPanel1.Controls.Add(this.cmbGradientType, 3, 0);
             this.tableLayoutPanel1.Controls.Add(this.txtShowSoBHotkey, 4, 2);
+            this.tableLayoutPanel1.Controls.Add(this.groupBoxSegmentPredictions, 0, 5);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(7, 7);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 5;
+            this.tableLayoutPanel1.RowCount = 6;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 29F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 29F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 29F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 83F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 109F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(462, 327);
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 157F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 83F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(462, 439);
             this.tableLayoutPanel1.TabIndex = 0;
             // 
             // label12
@@ -525,6 +539,128 @@
             this.txtShowSoBHotkey.Enter += new System.EventHandler(this.txtShowSoBHotkey_Enter);
             this.txtShowSoBHotkey.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtShowSoBHotkey_KeyDown);
             // 
+            // groupBoxSegmentPredictions
+            // 
+            this.tableLayoutPanel1.SetColumnSpan(this.groupBoxSegmentPredictions, 5);
+            this.groupBoxSegmentPredictions.Controls.Add(this.tableSegmentPredictions);
+            this.groupBoxSegmentPredictions.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.groupBoxSegmentPredictions.Location = new System.Drawing.Point(3, 330);
+            this.groupBoxSegmentPredictions.Name = "groupBoxSegmentPredictions";
+            this.groupBoxSegmentPredictions.Size = new System.Drawing.Size(456, 106);
+            this.groupBoxSegmentPredictions.TabIndex = 36;
+            this.groupBoxSegmentPredictions.TabStop = false;
+            this.groupBoxSegmentPredictions.Text = "Segment Predictions";
+            // 
+            // tableSegmentPredictions
+            // 
+            this.tableSegmentPredictions.ColumnCount = 4;
+            this.tableSegmentPredictions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 28.44444F));
+            this.tableSegmentPredictions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 38.88889F));
+            this.tableSegmentPredictions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
+            this.tableSegmentPredictions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.tableSegmentPredictions.Controls.Add(this.chkDisplayRunPrediction, 0, 0);
+            this.tableSegmentPredictions.Controls.Add(this.nmcPredictionTimeBuffer, 2, 1);
+            this.tableSegmentPredictions.Controls.Add(this.lblTimeBuffer, 0, 1);
+            this.tableSegmentPredictions.Controls.Add(this.chkUseHelperForDisplayText, 1, 2);
+            this.tableSegmentPredictions.Controls.Add(this.btnAddSegmentPrediction, 2, 2);
+            this.tableSegmentPredictions.Controls.Add(this.chkUseHeaderSplits, 2, 0);
+            this.tableSegmentPredictions.Controls.Add(this.chkUseAbbreviations, 0, 2);
+            this.tableSegmentPredictions.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableSegmentPredictions.Location = new System.Drawing.Point(3, 16);
+            this.tableSegmentPredictions.Name = "tableSegmentPredictions";
+            this.tableSegmentPredictions.RowCount = 3;
+            this.tableSegmentPredictions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 29F));
+            this.tableSegmentPredictions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 29F));
+            this.tableSegmentPredictions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 29F));
+            this.tableSegmentPredictions.Size = new System.Drawing.Size(450, 87);
+            this.tableSegmentPredictions.TabIndex = 0;
+            // 
+            // chkDisplayRunPrediction
+            // 
+            this.chkDisplayRunPrediction.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkDisplayRunPrediction.AutoSize = true;
+            this.tableSegmentPredictions.SetColumnSpan(this.chkDisplayRunPrediction, 2);
+            this.chkDisplayRunPrediction.Location = new System.Drawing.Point(7, 6);
+            this.chkDisplayRunPrediction.Margin = new System.Windows.Forms.Padding(7, 3, 3, 3);
+            this.chkDisplayRunPrediction.Name = "chkDisplayRunPrediction";
+            this.chkDisplayRunPrediction.Size = new System.Drawing.Size(293, 17);
+            this.chkDisplayRunPrediction.TabIndex = 0;
+            this.chkDisplayRunPrediction.Text = "Display Run Prediction After Last Segment Prediction";
+            this.chkDisplayRunPrediction.UseVisualStyleBackColor = true;
+            // 
+            // nmcPredictionTimeBuffer
+            // 
+            this.nmcPredictionTimeBuffer.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.nmcPredictionTimeBuffer.Location = new System.Drawing.Point(306, 33);
+            this.nmcPredictionTimeBuffer.Maximum = new decimal(new int[] {
+            999,
+            0,
+            0,
+            0});
+            this.nmcPredictionTimeBuffer.Name = "nmcPredictionTimeBuffer";
+            this.nmcPredictionTimeBuffer.Size = new System.Drawing.Size(50, 20);
+            this.nmcPredictionTimeBuffer.TabIndex = 3;
+            // 
+            // lblTimeBuffer
+            // 
+            this.lblTimeBuffer.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblTimeBuffer.AutoSize = true;
+            this.tableSegmentPredictions.SetColumnSpan(this.lblTimeBuffer, 2);
+            this.lblTimeBuffer.Location = new System.Drawing.Point(3, 37);
+            this.lblTimeBuffer.Name = "lblTimeBuffer";
+            this.lblTimeBuffer.Size = new System.Drawing.Size(297, 13);
+            this.lblTimeBuffer.TabIndex = 2;
+            this.lblTimeBuffer.Text = "Buffer to Display Previous Segment Prediction (in seconds):";
+            // 
+            // chkUseHelperForDisplayText
+            // 
+            this.chkUseHelperForDisplayText.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkUseHelperForDisplayText.AutoSize = true;
+            this.chkUseHelperForDisplayText.Location = new System.Drawing.Point(135, 64);
+            this.chkUseHelperForDisplayText.Margin = new System.Windows.Forms.Padding(7, 3, 3, 3);
+            this.chkUseHelperForDisplayText.Name = "chkUseHelperForDisplayText";
+            this.chkUseHelperForDisplayText.Size = new System.Drawing.Size(165, 17);
+            this.chkUseHelperForDisplayText.TabIndex = 5;
+            this.chkUseHelperForDisplayText.Text = "Use Helper for Display Text";
+            this.chkUseHelperForDisplayText.UseVisualStyleBackColor = true;
+            // 
+            // btnAddSegmentPrediction
+            // 
+            this.btnAddSegmentPrediction.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.tableSegmentPredictions.SetColumnSpan(this.btnAddSegmentPrediction, 2);
+            this.btnAddSegmentPrediction.Location = new System.Drawing.Point(306, 61);
+            this.btnAddSegmentPrediction.Name = "btnAddSegmentPrediction";
+            this.btnAddSegmentPrediction.Size = new System.Drawing.Size(141, 23);
+            this.btnAddSegmentPrediction.TabIndex = 1;
+            this.btnAddSegmentPrediction.Text = "Add Prediction Prediction";
+            this.btnAddSegmentPrediction.UseVisualStyleBackColor = true;
+            this.btnAddSegmentPrediction.Click += new System.EventHandler(this.btnAddSegmentPrediction_Click);
+            // 
+            // chkUseHeaderSplits
+            // 
+            this.chkUseHeaderSplits.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkUseHeaderSplits.AutoSize = true;
+            this.tableSegmentPredictions.SetColumnSpan(this.chkUseHeaderSplits, 2);
+            this.chkUseHeaderSplits.Location = new System.Drawing.Point(310, 6);
+            this.chkUseHeaderSplits.Margin = new System.Windows.Forms.Padding(7, 3, 3, 3);
+            this.chkUseHeaderSplits.Name = "chkUseHeaderSplits";
+            this.chkUseHeaderSplits.Size = new System.Drawing.Size(137, 17);
+            this.chkUseHeaderSplits.TabIndex = 4;
+            this.chkUseHeaderSplits.Text = "Use Header Splits";
+            this.chkUseHeaderSplits.UseVisualStyleBackColor = true;
+            // 
+            // chkUseAbbreviations
+            // 
+            this.chkUseAbbreviations.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkUseAbbreviations.AutoSize = true;
+            this.chkUseAbbreviations.Location = new System.Drawing.Point(7, 64);
+            this.chkUseAbbreviations.Margin = new System.Windows.Forms.Padding(7, 3, 3, 3);
+            this.chkUseAbbreviations.Name = "chkUseAbbreviations";
+            this.chkUseAbbreviations.Size = new System.Drawing.Size(118, 17);
+            this.chkUseAbbreviations.TabIndex = 6;
+            this.chkUseAbbreviations.Text = "Use Abbreviations";
+            this.chkUseAbbreviations.UseVisualStyleBackColor = true;
+            // 
             // RunPredictionSettings
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -532,7 +668,7 @@
             this.Controls.Add(this.tableLayoutPanel1);
             this.Name = "RunPredictionSettings";
             this.Padding = new System.Windows.Forms.Padding(7);
-            this.Size = new System.Drawing.Size(476, 341);
+            this.Size = new System.Drawing.Size(476, 453);
             this.Load += new System.EventHandler(this.RunPredictionSettings_Load);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
@@ -547,6 +683,10 @@
             this.groupBox3.ResumeLayout(false);
             this.tableLayoutPanel4.ResumeLayout(false);
             this.tableLayoutPanel4.PerformLayout();
+            this.groupBoxSegmentPredictions.ResumeLayout(false);
+            this.tableSegmentPredictions.ResumeLayout(false);
+            this.tableSegmentPredictions.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nmcPredictionTimeBuffer)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -595,5 +735,6 @@
         private System.Windows.Forms.Button btnSumOfBestTimeColor;
         private System.Windows.Forms.CheckBox chkOverrideSumOfBestTextColor;
         private System.Windows.Forms.CheckBox chkOverrideSumOfBestTimeColor;
+        private System.Windows.Forms.CheckBox chkUseAbbreviations;
     }
 }
