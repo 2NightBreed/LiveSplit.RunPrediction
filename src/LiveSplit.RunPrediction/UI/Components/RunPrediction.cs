@@ -1,6 +1,7 @@
 ﻿using LiveSplit.Localization;
 using LiveSplit.Model;
 using LiveSplit.Model.Comparisons;
+using LiveSplit.Model.Input;
 using LiveSplit.TimeFormatters;
 using System;
 using System.Collections.Generic;
@@ -27,16 +28,18 @@ public class RunPrediction : IComponent
     public float PaddingRight => InternalComponent.PaddingRight;
 
     public IDictionary<string, Action> ContextMenuControls => null;
+    private bool ShowSumOfBest { get; set; }
+    private LiveSplitState state;
 
     public RunPrediction(LiveSplitState state)
     {
-        Settings = new RunPredictionSettings()
-        {
-            CurrentState = state
-        };
+        Settings = new RunPredictionSettings(state, state.Settings.HotkeyProfiles.First().Value.AllowGamepadsAsHotkeys);
         Formatter = new SplitTimeFormatter(Settings.Accuracy);
         InternalComponent = new InfoTimeComponent(null, null, Formatter);
         state.ComparisonRenamed += state_ComparisonRenamed;
+
+        this.state = state;
+        Settings.Hook.KeyOrButtonPressed += hook_KeyOrButtonPressed;
     }
 
     private void state_ComparisonRenamed(object sender, EventArgs e)
@@ -58,9 +61,6 @@ public class RunPrediction : IComponent
             = state.LayoutSettings.DropShadows;
 
         Formatter.Accuracy = Settings.Accuracy;
-
-        InternalComponent.NameLabel.ForeColor = Settings.OverrideTextColor ? Settings.TextColor : state.LayoutSettings.TextColor;
-        InternalComponent.ValueLabel.ForeColor = Settings.OverrideTimeColor ? Settings.TimeColor : state.LayoutSettings.TextColor;
     }
 
     private void DrawBackground(Graphics g, LiveSplitState state, float width, float height)
@@ -171,10 +171,23 @@ public class RunPrediction : IComponent
 
     public void Update(IInvalidator invalidator, LiveSplitState state, float width, float height, LayoutMode mode)
     {
-        string comparison = Settings.Comparison == "Current Comparison" ? state.CurrentComparison : Settings.Comparison;
-        if (!state.Run.Comparisons.Contains(comparison))
+        InternalComponent.NameLabel.ForeColor = Settings.OverrideTextColor ? Settings.TextColor : state.LayoutSettings.TextColor;
+        InternalComponent.ValueLabel.ForeColor = Settings.OverrideTimeColor ? Settings.TimeColor : state.LayoutSettings.TextColor;
+
+        string comparison = ResolveComparison(state, Settings.Comparison);
+
+        if (ShowSumOfBest)
         {
-            comparison = state.CurrentComparison;
+            InternalComponent.NameLabel.ForeColor = Settings.OverrideSumOfBestTextColor ? Settings.SumOfBestTextColor : state.LayoutSettings.BestSegmentColor;
+            InternalComponent.ValueLabel.ForeColor = Settings.OverrideSumOfBestTimeColor ? Settings.SumOfBestTimeColor : state.LayoutSettings.BestSegmentColor;
+
+            InternalComponent.InformationName = InternalComponent.LongestString = T("Sum of Best Segments");
+            InternalComponent.AlternateNameText = [T("Sum of Best")];
+            InternalComponent.TimeValue = SumOfBest.CalculateSumOfBest(state.Run, state.Settings.SimpleSumOfBest, true, state.CurrentTimingMethod);
+
+            PreviousInformationName = null;
+            InternalComponent.Update(invalidator, state, width, height, mode);
+            return;
         }
 
         InternalComponent.InformationName = InternalComponent.LongestString = GetDisplayedName(comparison);
@@ -210,8 +223,27 @@ public class RunPrediction : IComponent
         InternalComponent.Update(invalidator, state, width, height, mode);
     }
 
+    internal static string ResolveComparison(LiveSplitState state, string comparison)
+    {
+        comparison = comparison == "Current Comparison" ? state.CurrentComparison : comparison;
+        return state.Run.Comparisons.Contains(comparison) ? comparison : state.CurrentComparison;
+    }
+
+    private void hook_KeyOrButtonPressed(object sender, KeyOrButton e)
+    {
+        if (Form.ActiveForm == state.Form)
+        {
+            if (e == Settings.ShowSumOfBestKey)
+            {
+                ShowSumOfBest = !ShowSumOfBest;
+            }
+        }
+    }
+
     public void Dispose()
     {
+        Settings.Hook.KeyOrButtonPressed -= hook_KeyOrButtonPressed;
+        state.ComparisonRenamed -= state_ComparisonRenamed;
     }
 
     public int GetSettingsHashCode()

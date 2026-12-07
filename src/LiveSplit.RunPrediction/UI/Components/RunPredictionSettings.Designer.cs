@@ -36,6 +36,9 @@
             this.btnTextColor = new System.Windows.Forms.Button();
             this.chkOverrideTextColor = new System.Windows.Forms.CheckBox();
             this.label1 = new System.Windows.Forms.Label();
+            this.btnSumOfBestTextColor = new System.Windows.Forms.Button();
+            this.lblSumOfBestTextColor = new System.Windows.Forms.Label();
+            this.chkOverrideSumOfBestTextColor = new System.Windows.Forms.CheckBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
@@ -49,11 +52,16 @@
             this.btnTimeColor = new System.Windows.Forms.Button();
             this.chkOverrideTimeColor = new System.Windows.Forms.CheckBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.cmbGradientType = new System.Windows.Forms.ComboBox();
+            this.lblSumOfBestTimeColor = new System.Windows.Forms.Label();
+            this.btnSumOfBestTimeColor = new System.Windows.Forms.Button();
+            this.chkOverrideSumOfBestTimeColor = new System.Windows.Forms.CheckBox();
             this.label11 = new System.Windows.Forms.Label();
             this.btnColor1 = new System.Windows.Forms.Button();
             this.btnColor2 = new System.Windows.Forms.Button();
             this.chkTwoRows = new System.Windows.Forms.CheckBox();
+            this.lblShowSoBHotkey = new System.Windows.Forms.Label();
+            this.cmbGradientType = new System.Windows.Forms.ComboBox();
+            this.txtShowSoBHotkey = new System.Windows.Forms.TextBox();
             this.tableLayoutPanel1.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
@@ -67,20 +75,23 @@
             // 
             // tableLayoutPanel1
             // 
-            this.tableLayoutPanel1.ColumnCount = 4;
+            this.tableLayoutPanel1.ColumnCount = 5;
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 159F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 29F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 29F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 82F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel1.Controls.Add(this.label12, 0, 1);
             this.tableLayoutPanel1.Controls.Add(this.cmbComparison, 1, 1);
             this.tableLayoutPanel1.Controls.Add(this.groupBox1, 0, 3);
             this.tableLayoutPanel1.Controls.Add(this.groupBox2, 0, 4);
-            this.tableLayoutPanel1.Controls.Add(this.cmbGradientType, 3, 0);
             this.tableLayoutPanel1.Controls.Add(this.label11, 0, 0);
             this.tableLayoutPanel1.Controls.Add(this.btnColor1, 1, 0);
             this.tableLayoutPanel1.Controls.Add(this.btnColor2, 2, 0);
             this.tableLayoutPanel1.Controls.Add(this.chkTwoRows, 0, 2);
+            this.tableLayoutPanel1.Controls.Add(this.lblShowSoBHotkey, 1, 2);
+            this.tableLayoutPanel1.Controls.Add(this.cmbGradientType, 3, 0);
+            this.tableLayoutPanel1.Controls.Add(this.txtShowSoBHotkey, 4, 2);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(7, 7);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
@@ -106,7 +117,7 @@
             // cmbComparison
             // 
             this.cmbComparison.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.tableLayoutPanel1.SetColumnSpan(this.cmbComparison, 3);
+            this.tableLayoutPanel1.SetColumnSpan(this.cmbComparison, 4);
             this.cmbComparison.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbComparison.FormattingEnabled = true;
             this.cmbComparison.Location = new System.Drawing.Point(162, 33);
@@ -116,7 +127,7 @@
             // 
             // groupBox1
             // 
-            this.tableLayoutPanel1.SetColumnSpan(this.groupBox1, 4);
+            this.tableLayoutPanel1.SetColumnSpan(this.groupBox1, 5);
             this.groupBox1.Controls.Add(this.tableLayoutPanel2);
             this.groupBox1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.groupBox1.Location = new System.Drawing.Point(3, 90);
@@ -128,13 +139,17 @@
             // 
             // tableLayoutPanel2
             // 
-            this.tableLayoutPanel2.ColumnCount = 3;
+            this.tableLayoutPanel2.ColumnCount = 4;
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 153F));
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 95F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 71F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 148F));
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel2.Controls.Add(this.btnTextColor, 1, 1);
             this.tableLayoutPanel2.Controls.Add(this.chkOverrideTextColor, 0, 0);
             this.tableLayoutPanel2.Controls.Add(this.label1, 0, 1);
+            this.tableLayoutPanel2.Controls.Add(this.btnSumOfBestTextColor, 3, 1);
+            this.tableLayoutPanel2.Controls.Add(this.lblSumOfBestTextColor, 2, 1);
+            this.tableLayoutPanel2.Controls.Add(this.chkOverrideSumOfBestTextColor, 2, 0);
             this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel2.Location = new System.Drawing.Point(3, 16);
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
@@ -161,11 +176,10 @@
             // 
             this.chkOverrideTextColor.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.chkOverrideTextColor.AutoSize = true;
-            this.tableLayoutPanel2.SetColumnSpan(this.chkOverrideTextColor, 3);
             this.chkOverrideTextColor.Location = new System.Drawing.Point(7, 6);
             this.chkOverrideTextColor.Margin = new System.Windows.Forms.Padding(7, 3, 3, 3);
             this.chkOverrideTextColor.Name = "chkOverrideTextColor";
-            this.chkOverrideTextColor.Size = new System.Drawing.Size(440, 17);
+            this.chkOverrideTextColor.Size = new System.Drawing.Size(143, 17);
             this.chkOverrideTextColor.TabIndex = 0;
             this.chkOverrideTextColor.Text = "Override Layout Settings";
             this.chkOverrideTextColor.UseVisualStyleBackColor = true;
@@ -180,9 +194,43 @@
             this.label1.TabIndex = 5;
             this.label1.Text = "Color:";
             // 
+            // btnSumOfBestTextColor
+            // 
+            this.btnSumOfBestTextColor.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnSumOfBestTextColor.Location = new System.Drawing.Point(375, 32);
+            this.btnSumOfBestTextColor.Name = "btnSumOfBestTextColor";
+            this.btnSumOfBestTextColor.Size = new System.Drawing.Size(23, 23);
+            this.btnSumOfBestTextColor.TabIndex = 7;
+            this.btnSumOfBestTextColor.UseVisualStyleBackColor = true;
+            this.btnSumOfBestTextColor.Click += new System.EventHandler(this.ColorButtonClick);
+            // 
+            // lblSumOfBestTextColor
+            // 
+            this.lblSumOfBestTextColor.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblSumOfBestTextColor.AutoSize = true;
+            this.lblSumOfBestTextColor.Location = new System.Drawing.Point(227, 37);
+            this.lblSumOfBestTextColor.Name = "lblSumOfBestTextColor";
+            this.lblSumOfBestTextColor.Size = new System.Drawing.Size(142, 13);
+            this.lblSumOfBestTextColor.TabIndex = 6;
+            this.lblSumOfBestTextColor.Text = "Sum of Best Color:";
+            // 
+            // chkOverrideSumOfBestTextColor
+            // 
+            this.chkOverrideSumOfBestTextColor.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkOverrideSumOfBestTextColor.AutoSize = true;
+            this.tableLayoutPanel2.SetColumnSpan(this.chkOverrideSumOfBestTextColor, 2);
+            this.chkOverrideSumOfBestTextColor.Location = new System.Drawing.Point(231, 6);
+            this.chkOverrideSumOfBestTextColor.Margin = new System.Windows.Forms.Padding(7, 3, 3, 3);
+            this.chkOverrideSumOfBestTextColor.Name = "chkOverrideSumOfBestTextColor";
+            this.chkOverrideSumOfBestTextColor.Size = new System.Drawing.Size(216, 17);
+            this.chkOverrideSumOfBestTextColor.TabIndex = 8;
+            this.chkOverrideSumOfBestTextColor.Text = "Override Sum of Best Layout Settings";
+            this.chkOverrideSumOfBestTextColor.UseVisualStyleBackColor = true;
+            this.chkOverrideSumOfBestTextColor.CheckedChanged += new System.EventHandler(this.chkOverrideSumOfBestTextColor_CheckedChanged);
+            // 
             // groupBox2
             // 
-            this.tableLayoutPanel1.SetColumnSpan(this.groupBox2, 4);
+            this.tableLayoutPanel1.SetColumnSpan(this.groupBox2, 5);
             this.groupBox2.Controls.Add(this.tableLayoutPanel3);
             this.groupBox2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.groupBox2.Location = new System.Drawing.Point(3, 173);
@@ -303,13 +351,17 @@
             // 
             // tableLayoutPanel4
             // 
-            this.tableLayoutPanel4.ColumnCount = 3;
+            this.tableLayoutPanel4.ColumnCount = 4;
             this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 147F));
-            this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 94F));
+            this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 71F));
+            this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 148F));
             this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel4.Controls.Add(this.btnTimeColor, 1, 1);
             this.tableLayoutPanel4.Controls.Add(this.chkOverrideTimeColor, 0, 0);
             this.tableLayoutPanel4.Controls.Add(this.label2, 0, 1);
+            this.tableLayoutPanel4.Controls.Add(this.lblSumOfBestTimeColor, 2, 1);
+            this.tableLayoutPanel4.Controls.Add(this.btnSumOfBestTimeColor, 3, 1);
+            this.tableLayoutPanel4.Controls.Add(this.chkOverrideSumOfBestTimeColor, 2, 0);
             this.tableLayoutPanel4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel4.Location = new System.Drawing.Point(3, 16);
             this.tableLayoutPanel4.Name = "tableLayoutPanel4";
@@ -335,11 +387,11 @@
             // 
             this.chkOverrideTimeColor.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.chkOverrideTimeColor.AutoSize = true;
-            this.tableLayoutPanel4.SetColumnSpan(this.chkOverrideTimeColor, 3);
+            this.tableLayoutPanel4.SetColumnSpan(this.chkOverrideTimeColor, 2);
             this.chkOverrideTimeColor.Location = new System.Drawing.Point(7, 6);
             this.chkOverrideTimeColor.Margin = new System.Windows.Forms.Padding(7, 3, 3, 3);
             this.chkOverrideTimeColor.Name = "chkOverrideTimeColor";
-            this.chkOverrideTimeColor.Size = new System.Drawing.Size(428, 17);
+            this.chkOverrideTimeColor.Size = new System.Drawing.Size(208, 17);
             this.chkOverrideTimeColor.TabIndex = 0;
             this.chkOverrideTimeColor.Text = "Override Layout Settings";
             this.chkOverrideTimeColor.UseVisualStyleBackColor = true;
@@ -354,19 +406,39 @@
             this.label2.TabIndex = 5;
             this.label2.Text = "Color:";
             // 
-            // cmbGradientType
+            // lblSumOfBestTimeColor
             // 
-            this.cmbGradientType.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.cmbGradientType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbGradientType.FormattingEnabled = true;
-            this.cmbGradientType.Items.AddRange(new object[] {
-            "Plain",
-            "Vertical",
-            "Horizontal"});
-            this.cmbGradientType.Location = new System.Drawing.Point(220, 4);
-            this.cmbGradientType.Name = "cmbGradientType";
-            this.cmbGradientType.Size = new System.Drawing.Size(239, 21);
-            this.cmbGradientType.TabIndex = 2;
+            this.lblSumOfBestTimeColor.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblSumOfBestTimeColor.AutoSize = true;
+            this.lblSumOfBestTimeColor.Location = new System.Drawing.Point(221, 37);
+            this.lblSumOfBestTimeColor.Name = "lblSumOfBestTimeColor";
+            this.lblSumOfBestTimeColor.Size = new System.Drawing.Size(142, 13);
+            this.lblSumOfBestTimeColor.TabIndex = 6;
+            this.lblSumOfBestTimeColor.Text = "Sum of Best Color:";
+            // 
+            // btnSumOfBestTimeColor
+            // 
+            this.btnSumOfBestTimeColor.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnSumOfBestTimeColor.Location = new System.Drawing.Point(369, 32);
+            this.btnSumOfBestTimeColor.Name = "btnSumOfBestTimeColor";
+            this.btnSumOfBestTimeColor.Size = new System.Drawing.Size(23, 23);
+            this.btnSumOfBestTimeColor.TabIndex = 7;
+            this.btnSumOfBestTimeColor.UseVisualStyleBackColor = true;
+            this.btnSumOfBestTimeColor.Click += new System.EventHandler(this.ColorButtonClick);
+            // 
+            // chkOverrideSumOfBestTimeColor
+            // 
+            this.chkOverrideSumOfBestTimeColor.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.chkOverrideSumOfBestTimeColor.AutoSize = true;
+            this.tableLayoutPanel4.SetColumnSpan(this.chkOverrideSumOfBestTimeColor, 2);
+            this.chkOverrideSumOfBestTimeColor.Location = new System.Drawing.Point(225, 6);
+            this.chkOverrideSumOfBestTimeColor.Margin = new System.Windows.Forms.Padding(7, 3, 3, 3);
+            this.chkOverrideSumOfBestTimeColor.Name = "chkOverrideSumOfBestTimeColor";
+            this.chkOverrideSumOfBestTimeColor.Size = new System.Drawing.Size(210, 17);
+            this.chkOverrideSumOfBestTimeColor.TabIndex = 8;
+            this.chkOverrideSumOfBestTimeColor.Text = "Override Sum of Best Layout Settings";
+            this.chkOverrideSumOfBestTimeColor.UseVisualStyleBackColor = true;
+            this.chkOverrideSumOfBestTimeColor.CheckedChanged += new System.EventHandler(this.chkOverrideSumOfBestTimeColor_CheckedChanged);
             // 
             // label11
             // 
@@ -415,6 +487,43 @@
             this.chkTwoRows.TabIndex = 4;
             this.chkTwoRows.Text = "Display 2 Rows";
             this.chkTwoRows.UseVisualStyleBackColor = true;
+            // 
+            // lblShowSoBHotkey
+            // 
+            this.lblShowSoBHotkey.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.lblShowSoBHotkey.AutoSize = true;
+            this.tableLayoutPanel1.SetColumnSpan(this.lblShowSoBHotkey, 3);
+            this.lblShowSoBHotkey.Location = new System.Drawing.Point(162, 66);
+            this.lblShowSoBHotkey.Name = "lblShowSoBHotkey";
+            this.lblShowSoBHotkey.Size = new System.Drawing.Size(134, 13);
+            this.lblShowSoBHotkey.TabIndex = 37;
+            this.lblShowSoBHotkey.Text = "Show Sum of Best Hotkey:";
+            // 
+            // cmbGradientType
+            // 
+            this.cmbGradientType.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.tableLayoutPanel1.SetColumnSpan(this.cmbGradientType, 2);
+            this.cmbGradientType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbGradientType.FormattingEnabled = true;
+            this.cmbGradientType.Items.AddRange(new object[] {
+            "Plain",
+            "Vertical",
+            "Horizontal"});
+            this.cmbGradientType.Location = new System.Drawing.Point(220, 4);
+            this.cmbGradientType.Name = "cmbGradientType";
+            this.cmbGradientType.Size = new System.Drawing.Size(239, 21);
+            this.cmbGradientType.TabIndex = 2;
+            // 
+            // txtShowSoBHotkey
+            // 
+            this.txtShowSoBHotkey.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtShowSoBHotkey.BackColor = System.Drawing.SystemColors.Control;
+            this.txtShowSoBHotkey.Location = new System.Drawing.Point(302, 62);
+            this.txtShowSoBHotkey.Name = "txtShowSoBHotkey";
+            this.txtShowSoBHotkey.Size = new System.Drawing.Size(157, 20);
+            this.txtShowSoBHotkey.TabIndex = 38;
+            this.txtShowSoBHotkey.Enter += new System.EventHandler(this.txtShowSoBHotkey_Enter);
+            this.txtShowSoBHotkey.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtShowSoBHotkey_KeyDown);
             // 
             // RunPredictionSettings
             // 
@@ -470,5 +579,21 @@
         private System.Windows.Forms.ComboBox cmbComparison;
         private System.Windows.Forms.CheckBox chkTwoRows;
         private System.Windows.Forms.RadioButton rdoMilliseconds;
+        private System.Windows.Forms.Label lblShowSoBHotkey;
+        private System.Windows.Forms.TextBox txtShowSoBHotkey;
+        private System.Windows.Forms.GroupBox groupBoxSegmentPredictions;
+        private System.Windows.Forms.TableLayoutPanel tableSegmentPredictions;
+        private System.Windows.Forms.CheckBox chkDisplayRunPrediction;
+        private System.Windows.Forms.Button btnAddSegmentPrediction;
+        private System.Windows.Forms.Label lblTimeBuffer;
+        private System.Windows.Forms.NumericUpDown nmcPredictionTimeBuffer;
+        private System.Windows.Forms.CheckBox chkUseHeaderSplits;
+        private System.Windows.Forms.CheckBox chkUseHelperForDisplayText;
+        private System.Windows.Forms.Label lblSumOfBestTextColor;
+        private System.Windows.Forms.Button btnSumOfBestTextColor;
+        private System.Windows.Forms.Label lblSumOfBestTimeColor;
+        private System.Windows.Forms.Button btnSumOfBestTimeColor;
+        private System.Windows.Forms.CheckBox chkOverrideSumOfBestTextColor;
+        private System.Windows.Forms.CheckBox chkOverrideSumOfBestTimeColor;
     }
 }
